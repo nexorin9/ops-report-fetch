@@ -1,0 +1,12 @@
+{
+  "batch": "2026-11",
+  "period": "2026-11",
+  "note": "骨架夹具：空批次。items 为空 —— 用来演示空态回显与空表头骨架，不接任何取数。systems 列出本期预期要落的表壳。",
+  "systems": [
+    {
+      "system_id": "his-ops",
+      "report_name": "科室收入表"
+    }
+  ],
+  "items": []
+}

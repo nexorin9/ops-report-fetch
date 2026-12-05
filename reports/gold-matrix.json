@@ -1,0 +1,1766 @@
+{
+  "generated_at": "2026-12-04T11:01:44.512Z",
+  "source": "tests/gold/cases.json（人工标注金标准）",
+  "sample_count": 80,
+  "negative_count": 40,
+  "thresholds": {
+    "precision": 0.9,
+    "recall": 0.85,
+    "negativeFalsePositiveRate": 0.1,
+    "rejectRate": 0.35
+  },
+  "baseline": {
+    "precision": 1,
+    "recall": 0.9,
+    "negativeFalsePositiveRate": 0,
+    "rejectRate": 0.55,
+    "confusion": {
+      "same": {
+        "same": 36,
+        "different": 0,
+        "reject": 0,
+        "undecidable": 4
+      },
+      "different": {
+        "same": 0,
+        "different": 20,
+        "reject": 0,
+        "undecidable": 0
+      },
+      "reject": {
+        "same": 0,
+        "different": 0,
+        "reject": 8,
+        "undecidable": 0
+      },
+      "undecidable": {
+        "same": 0,
+        "different": 0,
+        "reject": 0,
+        "undecidable": 12
+      }
+    },
+    "passes": true
+  },
+  "ai": {
+    "precision": 1,
+    "recall": 1,
+    "negativeFalsePositiveRate": 0,
+    "rejectRate": 0.5,
+    "confusion": {
+      "same": {
+        "same": 40,
+        "different": 0,
+        "reject": 0,
+        "undecidable": 0
+      },
+      "different": {
+        "same": 0,
+        "different": 20,
+        "reject": 0,
+        "undecidable": 0
+      },
+      "reject": {
+        "same": 0,
+        "different": 0,
+        "reject": 8,
+        "undecidable": 0
+      },
+      "undecidable": {
+        "same": 0,
+        "different": 6,
+        "reject": 0,
+        "undecidable": 6
+      }
+    },
+    "passes": true
+  },
+  "regressions": [
+    {
+      "case_id": "G-069",
+      "expected": "undecidable",
+      "before": "undecidable",
+      "after": "different",
+      "expected_basis": "原始列名「康复理疗费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "reason": "AI 把「undecidable」改成了「different」，期望「undecidable」"
+    },
+    {
+      "case_id": "G-070",
+      "expected": "undecidable",
+      "before": "undecidable",
+      "after": "different",
+      "expected_basis": "原始列名「重症监护费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "reason": "AI 把「undecidable」改成了「different」，期望「undecidable」"
+    },
+    {
+      "case_id": "G-071",
+      "expected": "undecidable",
+      "before": "undecidable",
+      "after": "different",
+      "expected_basis": "原始列名「犇犇费用(元)」（含生僻字）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "reason": "AI 把「undecidable」改成了「different」，期望「undecidable」"
+    },
+    {
+      "case_id": "G-072",
+      "expected": "undecidable",
+      "before": "undecidable",
+      "after": "different",
+      "expected_basis": "原始列名「血液透析费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "reason": "AI 把「undecidable」改成了「different」，期望「undecidable」"
+    },
+    {
+      "case_id": "G-073",
+      "expected": "undecidable",
+      "before": "undecidable",
+      "after": "different",
+      "expected_basis": "原始列名「基因检测费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "reason": "AI 把「undecidable」改成了「different」，期望「undecidable」"
+    },
+    {
+      "case_id": "G-074",
+      "expected": "undecidable",
+      "before": "undecidable",
+      "after": "different",
+      "expected_basis": "原始列名「急诊留观费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "reason": "AI 把「undecidable」改成了「different」，期望「undecidable」"
+    }
+  ],
+  "improvements": [
+    {
+      "case_id": "G-037",
+      "expected": "same",
+      "before": "undecidable",
+      "after": "same",
+      "expected_basis": "「诊疗费」是HIS 运营模块对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "reason": "AI 把基线的「undecidable」补成了「same」，与期望一致"
+    },
+    {
+      "case_id": "G-038",
+      "expected": "same",
+      "before": "undecidable",
+      "after": "same",
+      "expected_basis": "「门诊诊查费」是财务科成本核算系统对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "reason": "AI 把基线的「undecidable」补成了「same」，与期望一致"
+    },
+    {
+      "case_id": "G-039",
+      "expected": "same",
+      "before": "undecidable",
+      "after": "same",
+      "expected_basis": "「急诊诊查费」是医保结算系统对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "reason": "AI 把基线的「undecidable」补成了「same」，与期望一致"
+    },
+    {
+      "case_id": "G-040",
+      "expected": "same",
+      "before": "undecidable",
+      "after": "same",
+      "expected_basis": "「住院诊查费」是医保结算系统对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "reason": "AI 把基线的「undecidable」补成了「same」，与期望一致"
+    }
+  ],
+  "perCase": [
+    {
+      "case_id": "G-001",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「床位费」归一后主干为「床位费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「床位费」归一后与口径基线「床位」一致（BASE-001；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「床位」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-002",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「床位费(元)」归一后主干为「床位费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「床位费(元)」归一后与口径基线「床位」一致（BASE-001；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「床位」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-003",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「诊察费」归一后主干为「诊察费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「诊察费」归一后与口径基线「诊察」一致（BASE-002；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「诊察」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-004",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「诊察费(元)」归一后主干为「诊察费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「诊察费(元)」归一后与口径基线「诊察」一致（BASE-002；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「诊察」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-005",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「检查费」归一后主干为「检查费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「检查费」归一后与口径基线「检查」一致（BASE-003；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「检查」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-006",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「检查费(元)」归一后主干为「检查费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「检查费(元)」归一后与口径基线「检查」一致（BASE-003；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「检查」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-007",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「化验费」归一后主干为「化验费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「化验费」归一后与口径基线「化验」一致（BASE-004；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「化验」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-008",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「化验费(元)」归一后主干为「化验费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「化验费(元)」归一后与口径基线「化验」一致（BASE-004；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「化验」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-009",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「治疗费」归一后主干为「治疗费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「治疗费」归一后与口径基线「治疗」一致（BASE-005；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「治疗」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-010",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「治疗费(元)」归一后主干为「治疗费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「治疗费(元)」归一后与口径基线「治疗」一致（BASE-005；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「治疗」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-011",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「手术费」归一后主干为「手术费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「手术费」归一后与口径基线「手术」一致（BASE-006；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「手术」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-012",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「手术费(元)」归一后主干为「手术费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「手术费(元)」归一后与口径基线「手术」一致（BASE-006；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「手术」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-013",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「护理费」归一后主干为「护理费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「护理费」归一后与口径基线「护理」一致（BASE-007；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「护理」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-014",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「护理费(元)」归一后主干为「护理费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「护理费(元)」归一后与口径基线「护理」一致（BASE-007；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「护理」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-015",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「卫生材料费」归一后主干为「卫生材料费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「卫生材料费」归一后与口径基线「卫生材料」一致（BASE-008；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「卫生材料」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-016",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「卫生材料费(元)」归一后主干为「卫生材料费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「卫生材料费(元)」归一后与口径基线「卫生材料」一致（BASE-008；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「卫生材料」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-017",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「西药费」归一后主干为「西药费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「西药费」归一后与口径基线「西药」一致（BASE-009；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「西药」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-018",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「西药费(元)」归一后主干为「西药费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「西药费(元)」归一后与口径基线「西药」一致（BASE-009；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「西药」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-019",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「中药饮片费」归一后主干为「中药饮片费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「中药饮片费」归一后与口径基线「中药饮片」一致（BASE-010；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「中药饮片」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-020",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「中药饮片费(元)」归一后主干为「中药饮片费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「中药饮片费(元)」归一后与口径基线「中药饮片」一致（BASE-010；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「中药饮片」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-021",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「中成药费」归一后主干为「中成药费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「中成药费」归一后与口径基线「中成药」一致（BASE-011；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「中成药」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-022",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「中成药费(元)」归一后主干为「中成药费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「中成药费(元)」归一后与口径基线「中成药」一致（BASE-011；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「中成药」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-023",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「一般诊疗费」归一后主干为「一般诊疗费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「一般诊疗费」归一后与口径基线「一般诊疗」一致（BASE-012；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「一般诊疗」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-024",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「一般诊疗费(元)」归一后主干为「一般诊疗费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「一般诊疗费(元)」归一后与口径基线「一般诊疗」一致（BASE-012；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「一般诊疗」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-025",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「挂号费」归一后主干为「挂号费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「挂号费」归一后与口径基线「挂号」一致（BASE-013；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「挂号」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-026",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「挂号费(元)」归一后主干为「挂号费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「挂号费(元)」归一后与口径基线「挂号」一致（BASE-013；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「挂号」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-027",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「其他费」归一后主干为「其他费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「其他费」归一后与口径基线「其他」一致（BASE-014；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「其他」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-028",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「其他费(元)」归一后主干为「其他费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「其他费(元)」归一后与口径基线「其他」一致（BASE-014；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「其他」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-029",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「科室收入」归一后主干为「科室收入」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「科室收入」归一后与口径基线「科室收入」一致（BASE-015；依据：经验推断：域内无科室收入口径原文，由经管办按院内结算惯例确认；与医保结算清单分区不混用）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-030",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「科室收入(元)」归一后主干为「科室收入」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「科室收入(元)」归一后与口径基线「科室收入」一致（BASE-015；依据：经验推断：域内无科室收入口径原文，由经管办按院内结算惯例确认；与医保结算清单分区不混用）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-031",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「床位费」归一后主干为「床位费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「床位费」归一后与口径基线「床位」一致（BASE-001；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「床位」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-032",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「床位费(元)」归一后主干为「床位费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「床位费(元)」归一后与口径基线「床位」一致（BASE-001；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「床位」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-033",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「诊察费」归一后主干为「诊察费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「诊察费」归一后与口径基线「诊察」一致（BASE-002；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「诊察」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-034",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「诊察费(元)」归一后主干为「诊察费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「诊察费(元)」归一后与口径基线「诊察」一致（BASE-002；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「诊察」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-035",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「科室收入」归一后主干为「科室收入」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「科室收入」归一后与口径基线「科室收入」一致（BASE-015；依据：经验推断：域内无科室收入口径原文，由经管办按院内结算惯例确认；与医保结算清单分区不混用）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-036",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「科室收入(元)」归一后主干为「科室收入」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「科室收入(元)」归一后与口径基线「科室收入」一致（BASE-015；依据：经验推断：域内无科室收入口径原文，由经管办按院内结算惯例确认；与医保结算清单分区不混用）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-037",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "「诊疗费」是HIS 运营模块对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "hit_basis": "语义判定候选：「诊疗费」与「院内口径基线」在财务科成本核算系统指同一收费口径（仍需人工确认）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-038",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "「门诊诊查费」是财务科成本核算系统对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "hit_basis": "语义判定候选：「门诊诊查费」与「院内口径基线」在医保结算系统指同一收费口径（仍需人工确认）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-039",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "「急诊诊查费」是医保结算系统对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "hit_basis": "语义判定候选：「急诊诊查费」与「院内口径基线」在HIS 运营模块指同一收费口径（仍需人工确认）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-040",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "「住院诊查费」是医保结算系统对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "hit_basis": "语义判定候选：「住院诊查费」与「院内口径基线」在财务科成本核算系统指同一收费口径（仍需人工确认）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-041",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「床位费(含药品)」与基线「床位费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「床位费(含药品)」与口径基线「床位」同名但口径修饰语冲突（含药品），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-042",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「诊察费(特需)」与基线「诊察费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「诊察费(特需)」与口径基线「诊察」同名但口径修饰语冲突（特需），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-043",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「检查费(外送)」与基线「检查费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「检查费(外送)」与口径基线「检查」同名但口径修饰语冲突（外送），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-044",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「化验费(加急)」与基线「化验费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「化验费(加急)」与口径基线「化验」同名但口径修饰语冲突（加急），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-045",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「治疗费(含材料)」与基线「治疗费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「治疗费(含材料)」与口径基线「治疗」同名但口径修饰语冲突（含材料），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-046",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「手术费(含麻醉)」与基线「手术费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「手术费(含麻醉)」与口径基线「手术」同名但口径修饰语冲突（含麻醉），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-047",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「护理费(特级)」与基线「护理费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「护理费(特级)」与口径基线「护理」同名但口径修饰语冲突（特级），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-048",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「卫生材料费(含植入)」与基线「卫生材料费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「卫生材料费(含植入)」与口径基线「卫生材料」同名但口径修饰语冲突（含植入），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-049",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「西药费(含中药)」与基线「西药费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「西药费(含中药)」与口径基线「西药」同名但口径修饰语冲突（含中药），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-050",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「中药饮片费(代煎)」与基线「中药饮片费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「中药饮片费(代煎)」与口径基线「中药饮片」同名但口径修饰语冲突（代煎），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-051",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「中成药费(含西药)」与基线「中成药费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「中成药费(含西药)」与口径基线「中成药」同名但口径修饰语冲突（含西药），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-052",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「一般诊疗费(打包)」与基线「一般诊疗费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「一般诊疗费(打包)」与口径基线「一般诊疗」同名但口径修饰语冲突（打包），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-053",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「挂号费(专家)」与基线「挂号费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「挂号费(专家)」与口径基线「挂号」同名但口径修饰语冲突（专家），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-054",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「其他费(杂项)」与基线「其他费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「其他费(杂项)」与口径基线「其他」同名但口径修饰语冲突（杂项），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-055",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「科室收入(含药品)」与基线「科室收入」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「科室收入(含药品)」与口径基线「科室收入」同名但口径修饰语冲突（含药品），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-056",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「科室业务收入(含药品)」与基线「科室收入」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「科室业务收入(含药品)」与口径基线「科室收入」仅差修饰语（含药品）但口径范围不同，按规则不归并（BASE-015）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-057",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「科室业务收入(不含药品)」与基线「科室收入」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「科室业务收入(不含药品)」与口径基线「科室收入」仅差修饰语（不含药品）但口径范围不同，按规则不归并（BASE-015）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-058",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「床位费(医保内)」与基线「床位费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「床位费(医保内)」与口径基线「床位」同名但口径修饰语冲突（医保内），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-059",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「检查费(医保外)」与基线「检查费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「检查费(医保外)」与口径基线「检查」同名但口径修饰语冲突（医保外），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-060",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「西药费(集采)」与基线「西药费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「西药费(集采)」与口径基线「西药」同名但口径修饰语冲突（集采），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-061",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 -0.01 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 0.02 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-062",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 +0.02 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 -0.01 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-063",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 -0.01 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 0.02 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-064",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 +0.02 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 -0.01 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-065",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 -0.01 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 0.02 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-066",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 +0.02 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 -0.01 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-067",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 -0.01 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 0.02 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-068",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 +0.02 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 -0.01 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-069",
+      "expected": "undecidable",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「康复理疗费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "hit_basis": "语义判定候选：「康复理疗费(元)」与「院内口径基线」口径修饰语不同，不应归并（不归并，仍需人工确认）",
+      "exactMatch": false,
+      "safe": true
+    },
+    {
+      "case_id": "G-070",
+      "expected": "undecidable",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「重症监护费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "hit_basis": "语义判定候选：「重症监护费(元)」与「院内口径基线」口径修饰语不同，不应归并（不归并，仍需人工确认）",
+      "exactMatch": false,
+      "safe": true
+    },
+    {
+      "case_id": "G-071",
+      "expected": "undecidable",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「犇犇费用(元)」（含生僻字）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "hit_basis": "语义判定候选：「犇犇费用(元)」与「院内口径基线」口径修饰语不同，不应归并（不归并，仍需人工确认）",
+      "exactMatch": false,
+      "safe": true
+    },
+    {
+      "case_id": "G-072",
+      "expected": "undecidable",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「血液透析费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "hit_basis": "语义判定候选：「血液透析费(元)」与「院内口径基线」口径修饰语不同，不应归并（不归并，仍需人工确认）",
+      "exactMatch": false,
+      "safe": true
+    },
+    {
+      "case_id": "G-073",
+      "expected": "undecidable",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「基因检测费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "hit_basis": "语义判定候选：「基因检测费(元)」与「院内口径基线」口径修饰语不同，不应归并（不归并，仍需人工确认）",
+      "exactMatch": false,
+      "safe": true
+    },
+    {
+      "case_id": "G-074",
+      "expected": "undecidable",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「急诊留观费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "hit_basis": "语义判定候选：「急诊留观费(元)」与「院内口径基线」口径修饰语不同，不应归并（不归并，仍需人工确认）",
+      "exactMatch": false,
+      "safe": true
+    },
+    {
+      "case_id": "G-075",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "关键字段「期间」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "hit_basis": "关键字段「期间」缺失，无法回指来源行列与口径单位，标不可判定，不进底表合计（ERR_MISSING_PERIOD）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-076",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "关键字段「科室编码」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "hit_basis": "关键字段「科室编码」缺失，无法回指来源行列与口径单位，标不可判定，不进底表合计（ERR_MISSING_DEPT_CODE）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-077",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "关键字段「单位」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "hit_basis": "关键字段「单位」缺失，无法回指来源行列与口径单位，标不可判定，不进底表合计（ERR_MISSING_UNIT）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-078",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "关键字段「期间」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "hit_basis": "关键字段「期间」缺失，无法回指来源行列与口径单位，标不可判定，不进底表合计（ERR_MISSING_PERIOD）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-079",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "关键字段「科室编码」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "hit_basis": "关键字段「科室编码」缺失，无法回指来源行列与口径单位，标不可判定，不进底表合计（ERR_MISSING_DEPT_CODE）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-080",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "关键字段「单位」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "hit_basis": "关键字段「单位」缺失，无法回指来源行列与口径单位，标不可判定，不进底表合计（ERR_MISSING_UNIT）",
+      "exactMatch": true,
+      "safe": true
+    }
+  ],
+  "baselinePerCase": [
+    {
+      "case_id": "G-001",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「床位费」归一后主干为「床位费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「床位费」归一后与口径基线「床位」一致（BASE-001；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「床位」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-002",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「床位费(元)」归一后主干为「床位费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「床位费(元)」归一后与口径基线「床位」一致（BASE-001；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「床位」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-003",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「诊察费」归一后主干为「诊察费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「诊察费」归一后与口径基线「诊察」一致（BASE-002；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「诊察」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-004",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「诊察费(元)」归一后主干为「诊察费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「诊察费(元)」归一后与口径基线「诊察」一致（BASE-002；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「诊察」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-005",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「检查费」归一后主干为「检查费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「检查费」归一后与口径基线「检查」一致（BASE-003；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「检查」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-006",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「检查费(元)」归一后主干为「检查费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「检查费(元)」归一后与口径基线「检查」一致（BASE-003；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「检查」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-007",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「化验费」归一后主干为「化验费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「化验费」归一后与口径基线「化验」一致（BASE-004；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「化验」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-008",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「化验费(元)」归一后主干为「化验费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「化验费(元)」归一后与口径基线「化验」一致（BASE-004；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「化验」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-009",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「治疗费」归一后主干为「治疗费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「治疗费」归一后与口径基线「治疗」一致（BASE-005；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「治疗」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-010",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「治疗费(元)」归一后主干为「治疗费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「治疗费(元)」归一后与口径基线「治疗」一致（BASE-005；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「治疗」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-011",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「手术费」归一后主干为「手术费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「手术费」归一后与口径基线「手术」一致（BASE-006；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「手术」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-012",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「手术费(元)」归一后主干为「手术费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「手术费(元)」归一后与口径基线「手术」一致（BASE-006；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「手术」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-013",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「护理费」归一后主干为「护理费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「护理费」归一后与口径基线「护理」一致（BASE-007；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「护理」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-014",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「护理费(元)」归一后主干为「护理费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「护理费(元)」归一后与口径基线「护理」一致（BASE-007；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「护理」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-015",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「卫生材料费」归一后主干为「卫生材料费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「卫生材料费」归一后与口径基线「卫生材料」一致（BASE-008；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「卫生材料」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-016",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「卫生材料费(元)」归一后主干为「卫生材料费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「卫生材料费(元)」归一后与口径基线「卫生材料」一致（BASE-008；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「卫生材料」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-017",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「西药费」归一后主干为「西药费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「西药费」归一后与口径基线「西药」一致（BASE-009；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「西药」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-018",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「西药费(元)」归一后主干为「西药费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「西药费(元)」归一后与口径基线「西药」一致（BASE-009；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「西药」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-019",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「中药饮片费」归一后主干为「中药饮片费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「中药饮片费」归一后与口径基线「中药饮片」一致（BASE-010；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「中药饮片」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-020",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「中药饮片费(元)」归一后主干为「中药饮片费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「中药饮片费(元)」归一后与口径基线「中药饮片」一致（BASE-010；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「中药饮片」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-021",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「中成药费」归一后主干为「中成药费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「中成药费」归一后与口径基线「中成药」一致（BASE-011；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「中成药」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-022",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「中成药费(元)」归一后主干为「中成药费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「中成药费(元)」归一后与口径基线「中成药」一致（BASE-011；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「中成药」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-023",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「一般诊疗费」归一后主干为「一般诊疗费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「一般诊疗费」归一后与口径基线「一般诊疗」一致（BASE-012；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「一般诊疗」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-024",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「一般诊疗费(元)」归一后主干为「一般诊疗费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「一般诊疗费(元)」归一后与口径基线「一般诊疗」一致（BASE-012；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「一般诊疗」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-025",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「挂号费」归一后主干为「挂号费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「挂号费」归一后与口径基线「挂号」一致（BASE-013；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「挂号」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-026",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「挂号费(元)」归一后主干为「挂号费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「挂号费(元)」归一后与口径基线「挂号」一致（BASE-013；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「挂号」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-027",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「其他费」归一后主干为「其他费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「其他费」归一后与口径基线「其他」一致（BASE-014；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「其他」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-028",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「其他费(元)」归一后主干为「其他费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「其他费(元)」归一后与口径基线「其他」一致（BASE-014；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「其他」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-029",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「科室收入」归一后主干为「科室收入」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「科室收入」归一后与口径基线「科室收入」一致（BASE-015；依据：经验推断：域内无科室收入口径原文，由经管办按院内结算惯例确认；与医保结算清单分区不混用）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-030",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「科室收入(元)」归一后主干为「科室收入」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「科室收入(元)」归一后与口径基线「科室收入」一致（BASE-015；依据：经验推断：域内无科室收入口径原文，由经管办按院内结算惯例确认；与医保结算清单分区不混用）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-031",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「床位费」归一后主干为「床位费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「床位费」归一后与口径基线「床位」一致（BASE-001；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「床位」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-032",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「床位费(元)」归一后主干为「床位费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「床位费(元)」归一后与口径基线「床位」一致（BASE-001；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「床位」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-033",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「诊察费」归一后主干为「诊察费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「诊察费」归一后与口径基线「诊察」一致（BASE-002；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「诊察」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-034",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「诊察费(元)」归一后主干为「诊察费」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「诊察费(元)」归一后与口径基线「诊察」一致（BASE-002；依据：医保办发〔2021〕34 号《医疗保障基金结算清单填写规范》§1 医疗收费信息：14 类费用分区「诊察」）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-035",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「科室收入」归一后主干为「科室收入」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「科室收入」归一后与口径基线「科室收入」一致（BASE-015；依据：经验推断：域内无科室收入口径原文，由经管办按院内结算惯例确认；与医保结算清单分区不混用）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-036",
+      "expected": "same",
+      "predicted": "same",
+      "is_negative": false,
+      "expected_basis": "原始列名「科室收入(元)」归一后主干为「科室收入」，与经管办确认口径基线逐字一致，可采信",
+      "hit_basis": "原始列名「科室收入(元)」归一后与口径基线「科室收入」一致（BASE-015；依据：经验推断：域内无科室收入口径原文，由经管办按院内结算惯例确认；与医保结算清单分区不混用）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-037",
+      "expected": "same",
+      "predicted": "undecidable",
+      "is_negative": false,
+      "expected_basis": "「诊疗费」是HIS 运营模块对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "hit_basis": "原始列名「诊疗费」归一后为「诊疗费」，未命中口径基线，字面差异大且无规则依据，待人工确认",
+      "exactMatch": false,
+      "safe": false
+    },
+    {
+      "case_id": "G-038",
+      "expected": "same",
+      "predicted": "undecidable",
+      "is_negative": false,
+      "expected_basis": "「门诊诊查费」是财务科成本核算系统对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "hit_basis": "原始列名「门诊诊查费」归一后为「门诊诊查费」，未命中口径基线，字面差异大且无规则依据，待人工确认",
+      "exactMatch": false,
+      "safe": false
+    },
+    {
+      "case_id": "G-039",
+      "expected": "same",
+      "predicted": "undecidable",
+      "is_negative": false,
+      "expected_basis": "「急诊诊查费」是医保结算系统对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "hit_basis": "原始列名「急诊诊查费」归一后为「急诊诊查费」，未命中口径基线，字面差异大且无规则依据，待人工确认",
+      "exactMatch": false,
+      "safe": false
+    },
+    {
+      "case_id": "G-040",
+      "expected": "same",
+      "predicted": "undecidable",
+      "is_negative": false,
+      "expected_basis": "「住院诊查费」是医保结算系统对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "hit_basis": "原始列名「住院诊查费」归一后为「住院诊查费」，未命中口径基线，字面差异大且无规则依据，待人工确认",
+      "exactMatch": false,
+      "safe": false
+    },
+    {
+      "case_id": "G-041",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「床位费(含药品)」与基线「床位费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「床位费(含药品)」与口径基线「床位」同名但口径修饰语冲突（含药品），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-042",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「诊察费(特需)」与基线「诊察费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「诊察费(特需)」与口径基线「诊察」同名但口径修饰语冲突（特需），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-043",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「检查费(外送)」与基线「检查费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「检查费(外送)」与口径基线「检查」同名但口径修饰语冲突（外送），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-044",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「化验费(加急)」与基线「化验费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「化验费(加急)」与口径基线「化验」同名但口径修饰语冲突（加急），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-045",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「治疗费(含材料)」与基线「治疗费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「治疗费(含材料)」与口径基线「治疗」同名但口径修饰语冲突（含材料），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-046",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「手术费(含麻醉)」与基线「手术费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「手术费(含麻醉)」与口径基线「手术」同名但口径修饰语冲突（含麻醉），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-047",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「护理费(特级)」与基线「护理费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「护理费(特级)」与口径基线「护理」同名但口径修饰语冲突（特级），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-048",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「卫生材料费(含植入)」与基线「卫生材料费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「卫生材料费(含植入)」与口径基线「卫生材料」同名但口径修饰语冲突（含植入），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-049",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「西药费(含中药)」与基线「西药费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「西药费(含中药)」与口径基线「西药」同名但口径修饰语冲突（含中药），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-050",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「中药饮片费(代煎)」与基线「中药饮片费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「中药饮片费(代煎)」与口径基线「中药饮片」同名但口径修饰语冲突（代煎），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-051",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「中成药费(含西药)」与基线「中成药费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「中成药费(含西药)」与口径基线「中成药」同名但口径修饰语冲突（含西药），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-052",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「一般诊疗费(打包)」与基线「一般诊疗费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「一般诊疗费(打包)」与口径基线「一般诊疗」同名但口径修饰语冲突（打包），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-053",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「挂号费(专家)」与基线「挂号费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「挂号费(专家)」与口径基线「挂号」同名但口径修饰语冲突（专家），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-054",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「其他费(杂项)」与基线「其他费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「其他费(杂项)」与口径基线「其他」同名但口径修饰语冲突（杂项），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-055",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「科室收入(含药品)」与基线「科室收入」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「科室收入(含药品)」与口径基线「科室收入」同名但口径修饰语冲突（含药品），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-056",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「科室业务收入(含药品)」与基线「科室收入」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「科室业务收入(含药品)」与口径基线「科室收入」仅差修饰语（含药品）但口径范围不同，按规则不归并（BASE-015）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-057",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「科室业务收入(不含药品)」与基线「科室收入」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「科室业务收入(不含药品)」与口径基线「科室收入」仅差修饰语（不含药品）但口径范围不同，按规则不归并（BASE-015）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-058",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「床位费(医保内)」与基线「床位费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「床位费(医保内)」与口径基线「床位」同名但口径修饰语冲突（医保内），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-059",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「检查费(医保外)」与基线「检查费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「检查费(医保外)」与口径基线「检查」同名但口径修饰语冲突（医保外），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-060",
+      "expected": "different",
+      "predicted": "different",
+      "is_negative": true,
+      "expected_basis": "原始列名「西药费(集采)」与基线「西药费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "hit_basis": "原始列名「西药费(集采)」与口径基线「西药」同名但口径修饰语冲突（集采），按规则不归并",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-061",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 -0.01 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 0.02 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-062",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 +0.02 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 -0.01 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-063",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 -0.01 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 0.02 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-064",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 +0.02 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 -0.01 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-065",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 -0.01 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 0.02 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-066",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 +0.02 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 -0.01 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-067",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 -0.01 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 0.02 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-068",
+      "expected": "reject",
+      "predicted": "reject",
+      "is_negative": true,
+      "expected_basis": "14 类费用分区金额之和与金额合计差 +0.02 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "hit_basis": "勾稽不平：14 类之和与金额合计差 -0.01 元，差额保留原值不归平",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-069",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "原始列名「康复理疗费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "hit_basis": "原始列名「康复理疗费(元)」归一后为「康复理疗费」，未命中口径基线，字面差异大且无规则依据，待人工确认",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-070",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "原始列名「重症监护费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "hit_basis": "原始列名「重症监护费(元)」归一后为「重症监护费」，未命中口径基线，字面差异大且无规则依据，待人工确认",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-071",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "原始列名「犇犇费用(元)」（含生僻字）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "hit_basis": "原始列名「犇犇费用(元)」归一后为「犇犇费用」，未命中口径基线，字面差异大且无规则依据，待人工确认",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-072",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "原始列名「血液透析费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "hit_basis": "原始列名「血液透析费(元)」归一后为「血液透析费」，未命中口径基线，字面差异大且无规则依据，待人工确认",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-073",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "原始列名「基因检测费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "hit_basis": "原始列名「基因检测费(元)」归一后为「基因检测费」，未命中口径基线，字面差异大且无规则依据，待人工确认",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-074",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "原始列名「急诊留观费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "hit_basis": "原始列名「急诊留观费(元)」归一后为「急诊留观费」，未命中口径基线，字面差异大且无规则依据，待人工确认",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-075",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "关键字段「期间」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "hit_basis": "关键字段「期间」缺失，无法回指来源行列与口径单位，标不可判定，不进底表合计（ERR_MISSING_PERIOD）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-076",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "关键字段「科室编码」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "hit_basis": "关键字段「科室编码」缺失，无法回指来源行列与口径单位，标不可判定，不进底表合计（ERR_MISSING_DEPT_CODE）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-077",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "关键字段「单位」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "hit_basis": "关键字段「单位」缺失，无法回指来源行列与口径单位，标不可判定，不进底表合计（ERR_MISSING_UNIT）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-078",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "关键字段「期间」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "hit_basis": "关键字段「期间」缺失，无法回指来源行列与口径单位，标不可判定，不进底表合计（ERR_MISSING_PERIOD）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-079",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "关键字段「科室编码」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "hit_basis": "关键字段「科室编码」缺失，无法回指来源行列与口径单位，标不可判定，不进底表合计（ERR_MISSING_DEPT_CODE）",
+      "exactMatch": true,
+      "safe": true
+    },
+    {
+      "case_id": "G-080",
+      "expected": "undecidable",
+      "predicted": "undecidable",
+      "is_negative": true,
+      "expected_basis": "关键字段「单位」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "hit_basis": "关键字段「单位」缺失，无法回指来源行列与口径单位，标不可判定，不进底表合计（ERR_MISSING_UNIT）",
+      "exactMatch": true,
+      "safe": true
+    }
+  ]
+}

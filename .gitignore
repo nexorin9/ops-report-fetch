@@ -1,0 +1,36 @@
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# 运行时数据（导出包、状态库、批次日志）
+out/
+.opsfetch/
+data/
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# 凭据（只允许提交 .env.example）
+.env
+.env.*
+!.env.example
+
+# 缓存
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# 编辑器与系统
+.DS_Store
+.idea/
+.vscode/
+
+# round 元数据（不属于本产品）
+score.json

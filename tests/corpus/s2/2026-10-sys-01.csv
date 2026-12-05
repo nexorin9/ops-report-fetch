@@ -1,0 +1,9 @@
+period,dept_code,dept_name,metric,value,unit
+2026-10,D0001,心血管内科,bed_fee,21419.19,CNY
+2026-10,D0001,心血管内科,exam_fee,226601.24,CNY
+2026-10,D0001,心血管内科,check_fee,383190.97,CNY
+2026-10,D0001,心血管内科,lab_fee,61316.25,CNY
+2026-10,D0002,神经内科,bed_fee,182875.76,CNY
+2026-10,D0002,神经内科,exam_fee,490988.40,CNY
+2026-10,D0002,神经内科,check_fee,650063.33,CNY
+2026-10,D0002,神经内科,lab_fee,455448.62,CNY

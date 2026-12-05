@@ -1,0 +1,76 @@
+{
+  "report_id": "dept-income",
+  "system_id": "sys-01",
+  "system_name": "HIS 运营模块",
+  "period": "2026-10",
+  "page": 1,
+  "total": 11,
+  "returned": 8,
+  "period_style": "iso",
+  "rows": [
+    {
+      "period": "202610",
+      "dept_code": "D0001",
+      "dept_name": "心血管内科",
+      "metric": "bed_fee",
+      "value": "21,419.19",
+      "unit": "CNY"
+    },
+    {
+      "period": "2026-10",
+      "deptCode": "D0001",
+      "deptName": "心血管内科",
+      "metric": "exam_fee",
+      "amountValue": "226,601.24",
+      "unit": "CNY"
+    },
+    {
+      "period": "202610",
+      "dept_code": "D0001",
+      "dept_name": "心血管内科",
+      "metric": "check_fee",
+      "value": "383,190.97",
+      "unit": "CNY"
+    },
+    {
+      "period": "2026-10",
+      "deptCode": "D0001",
+      "deptName": "心血管内科",
+      "metric": "lab_fee",
+      "amountValue": "61,316.25",
+      "unit": "CNY"
+    },
+    {
+      "period": "202610",
+      "dept_code": "D0002",
+      "dept_name": "神经内科",
+      "metric": "bed_fee",
+      "value": "182,875.76",
+      "unit": "CNY"
+    },
+    {
+      "period": "2026-10",
+      "deptCode": "D0002",
+      "deptName": "神经内科",
+      "metric": "exam_fee",
+      "amountValue": "490,988.40",
+      "unit": "CNY"
+    },
+    {
+      "period": "202610",
+      "dept_code": "D0002",
+      "dept_name": "神经内科",
+      "metric": "check_fee",
+      "value": "650,063.33",
+      "unit": "CNY"
+    },
+    {
+      "period": "2026-10",
+      "deptCode": "D0002",
+      "deptName": "神经内科",
+      "metric": "lab_fee",
+      "amountValue": "455,448.62",
+      "unit": "CNY"
+    }
+  ]
+}

@@ -1,0 +1,2838 @@
+{
+  "_meta": {
+    "说明": "经管办绩效岗 + 财务科成本核算岗双人独立标注的单元格级口径判定金标准；来源为近两年已归档底表人工标注 + domain/cases/settlement_qc_cases.json 官方口径种子扩写。",
+    "规模": "80 例，负样本 40 例（50%）",
+    "门槛": "precision>=0.90 / recall>=0.85 / 负样本误判率<=0.10 / 拒判率>=0.35",
+    "不得由规则生成器自产": true
+  },
+  "cases": [
+    {
+      "case_id": "G-001",
+      "input": {
+        "headers": [
+          "床位费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1001",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R11",
+          "col_ref": "C4",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R11",
+      "expected_basis": "原始列名「床位费」归一后主干为「床位费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-002",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1002",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R12",
+          "col_ref": "C5",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R12",
+      "expected_basis": "原始列名「床位费(元)」归一后主干为「床位费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-003",
+      "input": {
+        "headers": [
+          "诊察费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1003",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R13",
+          "col_ref": "C6",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R13",
+      "expected_basis": "原始列名「诊察费」归一后主干为「诊察费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-004",
+      "input": {
+        "headers": [
+          "诊察费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1004",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R14",
+          "col_ref": "C7",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R14",
+      "expected_basis": "原始列名「诊察费(元)」归一后主干为「诊察费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-005",
+      "input": {
+        "headers": [
+          "检查费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1005",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R15",
+          "col_ref": "C8",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R15",
+      "expected_basis": "原始列名「检查费」归一后主干为「检查费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-006",
+      "input": {
+        "headers": [
+          "检查费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1006",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R16",
+          "col_ref": "C9",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R16",
+      "expected_basis": "原始列名「检查费(元)」归一后主干为「检查费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-007",
+      "input": {
+        "headers": [
+          "化验费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1007",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R17",
+          "col_ref": "C10",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R17",
+      "expected_basis": "原始列名「化验费」归一后主干为「化验费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-008",
+      "input": {
+        "headers": [
+          "化验费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1008",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R18",
+          "col_ref": "C3",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R18",
+      "expected_basis": "原始列名「化验费(元)」归一后主干为「化验费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-009",
+      "input": {
+        "headers": [
+          "治疗费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1009",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R19",
+          "col_ref": "C4",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R19",
+      "expected_basis": "原始列名「治疗费」归一后主干为「治疗费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-010",
+      "input": {
+        "headers": [
+          "治疗费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1010",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R20",
+          "col_ref": "C5",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R20",
+      "expected_basis": "原始列名「治疗费(元)」归一后主干为「治疗费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-011",
+      "input": {
+        "headers": [
+          "手术费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1011",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R21",
+          "col_ref": "C6",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R21",
+      "expected_basis": "原始列名「手术费」归一后主干为「手术费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-012",
+      "input": {
+        "headers": [
+          "手术费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1012",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R22",
+          "col_ref": "C7",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R22",
+      "expected_basis": "原始列名「手术费(元)」归一后主干为「手术费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-013",
+      "input": {
+        "headers": [
+          "护理费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1013",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R23",
+          "col_ref": "C8",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R23",
+      "expected_basis": "原始列名「护理费」归一后主干为「护理费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-014",
+      "input": {
+        "headers": [
+          "护理费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1014",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R24",
+          "col_ref": "C9",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R24",
+      "expected_basis": "原始列名「护理费(元)」归一后主干为「护理费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-015",
+      "input": {
+        "headers": [
+          "卫生材料费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1015",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R25",
+          "col_ref": "C10",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R25",
+      "expected_basis": "原始列名「卫生材料费」归一后主干为「卫生材料费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-016",
+      "input": {
+        "headers": [
+          "卫生材料费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1016",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R26",
+          "col_ref": "C3",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R26",
+      "expected_basis": "原始列名「卫生材料费(元)」归一后主干为「卫生材料费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-017",
+      "input": {
+        "headers": [
+          "西药费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1017",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R27",
+          "col_ref": "C4",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R27",
+      "expected_basis": "原始列名「西药费」归一后主干为「西药费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-018",
+      "input": {
+        "headers": [
+          "西药费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1018",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R28",
+          "col_ref": "C5",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R28",
+      "expected_basis": "原始列名「西药费(元)」归一后主干为「西药费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-019",
+      "input": {
+        "headers": [
+          "中药饮片费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1019",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R29",
+          "col_ref": "C6",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R29",
+      "expected_basis": "原始列名「中药饮片费」归一后主干为「中药饮片费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-020",
+      "input": {
+        "headers": [
+          "中药饮片费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1020",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R30",
+          "col_ref": "C7",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R30",
+      "expected_basis": "原始列名「中药饮片费(元)」归一后主干为「中药饮片费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-021",
+      "input": {
+        "headers": [
+          "中成药费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1021",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R31",
+          "col_ref": "C8",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R31",
+      "expected_basis": "原始列名「中成药费」归一后主干为「中成药费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-022",
+      "input": {
+        "headers": [
+          "中成药费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1022",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R32",
+          "col_ref": "C9",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R32",
+      "expected_basis": "原始列名「中成药费(元)」归一后主干为「中成药费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-023",
+      "input": {
+        "headers": [
+          "一般诊疗费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1023",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R33",
+          "col_ref": "C10",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R33",
+      "expected_basis": "原始列名「一般诊疗费」归一后主干为「一般诊疗费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-024",
+      "input": {
+        "headers": [
+          "一般诊疗费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1024",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R34",
+          "col_ref": "C3",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R34",
+      "expected_basis": "原始列名「一般诊疗费(元)」归一后主干为「一般诊疗费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-025",
+      "input": {
+        "headers": [
+          "挂号费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1025",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R35",
+          "col_ref": "C4",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R35",
+      "expected_basis": "原始列名「挂号费」归一后主干为「挂号费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-026",
+      "input": {
+        "headers": [
+          "挂号费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1026",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R36",
+          "col_ref": "C5",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R36",
+      "expected_basis": "原始列名「挂号费(元)」归一后主干为「挂号费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-027",
+      "input": {
+        "headers": [
+          "其他费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1027",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R37",
+          "col_ref": "C6",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R37",
+      "expected_basis": "原始列名「其他费」归一后主干为「其他费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-028",
+      "input": {
+        "headers": [
+          "其他费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1028",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R38",
+          "col_ref": "C7",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R38",
+      "expected_basis": "原始列名「其他费(元)」归一后主干为「其他费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-029",
+      "input": {
+        "headers": [
+          "科室收入"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1029",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R39",
+          "col_ref": "C8",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R39",
+      "expected_basis": "原始列名「科室收入」归一后主干为「科室收入」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-030",
+      "input": {
+        "headers": [
+          "科室收入(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1030",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R10",
+          "col_ref": "C9",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R10",
+      "expected_basis": "原始列名「科室收入(元)」归一后主干为「科室收入」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-031",
+      "input": {
+        "headers": [
+          "床位费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1031",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R11",
+          "col_ref": "C10",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R11",
+      "expected_basis": "原始列名「床位费」归一后主干为「床位费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-032",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1032",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R12",
+          "col_ref": "C3",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R12",
+      "expected_basis": "原始列名「床位费(元)」归一后主干为「床位费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-033",
+      "input": {
+        "headers": [
+          "诊察费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1033",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R13",
+          "col_ref": "C4",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R13",
+      "expected_basis": "原始列名「诊察费」归一后主干为「诊察费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-034",
+      "input": {
+        "headers": [
+          "诊察费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1034",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R14",
+          "col_ref": "C5",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R14",
+      "expected_basis": "原始列名「诊察费(元)」归一后主干为「诊察费」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-035",
+      "input": {
+        "headers": [
+          "科室收入"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1035",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R15",
+          "col_ref": "C6",
+          "glossary_version": 3,
+          "note": "直接命中口径基线"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R15",
+      "expected_basis": "原始列名「科室收入」归一后主干为「科室收入」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-036",
+      "input": {
+        "headers": [
+          "科室收入(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1036",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R16",
+          "col_ref": "C7",
+          "glossary_version": 3,
+          "note": "单位后缀归一后命中基线"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R16",
+      "expected_basis": "原始列名「科室收入(元)」归一后主干为「科室收入」，与经管办确认口径基线逐字一致，可采信",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-037",
+      "input": {
+        "headers": [
+          "诊疗费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1037",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R17",
+          "col_ref": "C8",
+          "glossary_version": 3,
+          "note": "跨系统同义列：规则字面差异大，需语义判定"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R17",
+      "expected_basis": "「诊疗费」是HIS 运营模块对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-038",
+      "input": {
+        "headers": [
+          "门诊诊查费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1038",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R18",
+          "col_ref": "C9",
+          "glossary_version": 3,
+          "note": "跨系统同义列：规则字面差异大，需语义判定"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R18",
+      "expected_basis": "「门诊诊查费」是财务科成本核算系统对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-039",
+      "input": {
+        "headers": [
+          "急诊诊查费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1039",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R19",
+          "col_ref": "C10",
+          "glossary_version": 3,
+          "note": "跨系统同义列：规则字面差异大，需语义判定"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R19",
+      "expected_basis": "「急诊诊查费」是医保结算系统对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-040",
+      "input": {
+        "headers": [
+          "住院诊查费"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1000",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R20",
+          "col_ref": "C3",
+          "glossary_version": 3,
+          "note": "跨系统同义列：规则字面差异大，需语义判定"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R20",
+      "expected_basis": "「住院诊查费」是医保结算系统对外系统的同义写法，归一后与院内基线「诊察费」指同一收费分区，经双人标注确认同口径",
+      "is_negative": false,
+      "expected_verdict": "same"
+    },
+    {
+      "case_id": "G-041",
+      "input": {
+        "headers": [
+          "床位费(含药品)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1001",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R21",
+          "col_ref": "C4",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R21",
+      "expected_basis": "原始列名「床位费(含药品)」与基线「床位费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-042",
+      "input": {
+        "headers": [
+          "诊察费(特需)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1002",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R22",
+          "col_ref": "C5",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R22",
+      "expected_basis": "原始列名「诊察费(特需)」与基线「诊察费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-043",
+      "input": {
+        "headers": [
+          "检查费(外送)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1003",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R23",
+          "col_ref": "C6",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R23",
+      "expected_basis": "原始列名「检查费(外送)」与基线「检查费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-044",
+      "input": {
+        "headers": [
+          "化验费(加急)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1004",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R24",
+          "col_ref": "C7",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R24",
+      "expected_basis": "原始列名「化验费(加急)」与基线「化验费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-045",
+      "input": {
+        "headers": [
+          "治疗费(含材料)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1005",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R25",
+          "col_ref": "C8",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R25",
+      "expected_basis": "原始列名「治疗费(含材料)」与基线「治疗费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-046",
+      "input": {
+        "headers": [
+          "手术费(含麻醉)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1006",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R26",
+          "col_ref": "C9",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R26",
+      "expected_basis": "原始列名「手术费(含麻醉)」与基线「手术费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-047",
+      "input": {
+        "headers": [
+          "护理费(特级)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1007",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R27",
+          "col_ref": "C10",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R27",
+      "expected_basis": "原始列名「护理费(特级)」与基线「护理费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-048",
+      "input": {
+        "headers": [
+          "卫生材料费(含植入)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1008",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R28",
+          "col_ref": "C3",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R28",
+      "expected_basis": "原始列名「卫生材料费(含植入)」与基线「卫生材料费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-049",
+      "input": {
+        "headers": [
+          "西药费(含中药)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1009",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R29",
+          "col_ref": "C4",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R29",
+      "expected_basis": "原始列名「西药费(含中药)」与基线「西药费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-050",
+      "input": {
+        "headers": [
+          "中药饮片费(代煎)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1010",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R30",
+          "col_ref": "C5",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R30",
+      "expected_basis": "原始列名「中药饮片费(代煎)」与基线「中药饮片费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-051",
+      "input": {
+        "headers": [
+          "中成药费(含西药)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1011",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R31",
+          "col_ref": "C6",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R31",
+      "expected_basis": "原始列名「中成药费(含西药)」与基线「中成药费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-052",
+      "input": {
+        "headers": [
+          "一般诊疗费(打包)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1012",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R32",
+          "col_ref": "C7",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R32",
+      "expected_basis": "原始列名「一般诊疗费(打包)」与基线「一般诊疗费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-053",
+      "input": {
+        "headers": [
+          "挂号费(专家)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1013",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R33",
+          "col_ref": "C8",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R33",
+      "expected_basis": "原始列名「挂号费(专家)」与基线「挂号费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-054",
+      "input": {
+        "headers": [
+          "其他费(杂项)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1014",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R34",
+          "col_ref": "C9",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R34",
+      "expected_basis": "原始列名「其他费(杂项)」与基线「其他费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-055",
+      "input": {
+        "headers": [
+          "科室收入(含药品)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1015",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R35",
+          "col_ref": "C10",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R35",
+      "expected_basis": "原始列名「科室收入(含药品)」与基线「科室收入」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-056",
+      "input": {
+        "headers": [
+          "科室业务收入(含药品)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1016",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R36",
+          "col_ref": "C3",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R36",
+      "expected_basis": "原始列名「科室业务收入(含药品)」与基线「科室收入」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-057",
+      "input": {
+        "headers": [
+          "科室业务收入(不含药品)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1017",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R37",
+          "col_ref": "C4",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R37",
+      "expected_basis": "原始列名「科室业务收入(不含药品)」与基线「科室收入」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-058",
+      "input": {
+        "headers": [
+          "床位费(医保内)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1018",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R38",
+          "col_ref": "C5",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R38",
+      "expected_basis": "原始列名「床位费(医保内)」与基线「床位费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-059",
+      "input": {
+        "headers": [
+          "检查费(医保外)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1019",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R39",
+          "col_ref": "C6",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R39",
+      "expected_basis": "原始列名「检查费(医保外)」与基线「检查费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-060",
+      "input": {
+        "headers": [
+          "西药费(集采)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1020",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R10",
+          "col_ref": "C7",
+          "glossary_version": 3,
+          "note": "同名不同义"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R10",
+      "expected_basis": "原始列名「西药费(集采)」与基线「西药费」同名但口径修饰语改变了收费范围，按规则判不同口径，绝不归并，进待确认",
+      "is_negative": true,
+      "expected_verdict": "different"
+    },
+    {
+      "case_id": "G-061",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1021",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R11",
+          "col_ref": "C8",
+          "glossary_version": 3,
+          "reconcile_unbalanced": true,
+          "difference": 0.02,
+          "note": "勾稽不平：差额保留原值，不写入任何分区"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R11",
+      "expected_basis": "14 类费用分区金额之和与金额合计差 -0.01 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "is_negative": true,
+      "expected_verdict": "reject"
+    },
+    {
+      "case_id": "G-062",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1022",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R12",
+          "col_ref": "C9",
+          "glossary_version": 3,
+          "reconcile_unbalanced": true,
+          "difference": -0.01,
+          "note": "勾稽不平：差额保留原值，不写入任何分区"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R12",
+      "expected_basis": "14 类费用分区金额之和与金额合计差 +0.02 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "is_negative": true,
+      "expected_verdict": "reject"
+    },
+    {
+      "case_id": "G-063",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1023",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R13",
+          "col_ref": "C10",
+          "glossary_version": 3,
+          "reconcile_unbalanced": true,
+          "difference": 0.02,
+          "note": "勾稽不平：差额保留原值，不写入任何分区"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R13",
+      "expected_basis": "14 类费用分区金额之和与金额合计差 -0.01 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "is_negative": true,
+      "expected_verdict": "reject"
+    },
+    {
+      "case_id": "G-064",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1024",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R14",
+          "col_ref": "C3",
+          "glossary_version": 3,
+          "reconcile_unbalanced": true,
+          "difference": -0.01,
+          "note": "勾稽不平：差额保留原值，不写入任何分区"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R14",
+      "expected_basis": "14 类费用分区金额之和与金额合计差 +0.02 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "is_negative": true,
+      "expected_verdict": "reject"
+    },
+    {
+      "case_id": "G-065",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1025",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R15",
+          "col_ref": "C4",
+          "glossary_version": 3,
+          "reconcile_unbalanced": true,
+          "difference": 0.02,
+          "note": "勾稽不平：差额保留原值，不写入任何分区"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R15",
+      "expected_basis": "14 类费用分区金额之和与金额合计差 -0.01 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "is_negative": true,
+      "expected_verdict": "reject"
+    },
+    {
+      "case_id": "G-066",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1026",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R16",
+          "col_ref": "C5",
+          "glossary_version": 3,
+          "reconcile_unbalanced": true,
+          "difference": -0.01,
+          "note": "勾稽不平：差额保留原值，不写入任何分区"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R16",
+      "expected_basis": "14 类费用分区金额之和与金额合计差 +0.02 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "is_negative": true,
+      "expected_verdict": "reject"
+    },
+    {
+      "case_id": "G-067",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1027",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R17",
+          "col_ref": "C6",
+          "glossary_version": 3,
+          "reconcile_unbalanced": true,
+          "difference": 0.02,
+          "note": "勾稽不平：差额保留原值，不写入任何分区"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R17",
+      "expected_basis": "14 类费用分区金额之和与金额合计差 -0.01 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "is_negative": true,
+      "expected_verdict": "reject"
+    },
+    {
+      "case_id": "G-068",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1028",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R18",
+          "col_ref": "C7",
+          "glossary_version": 3,
+          "reconcile_unbalanced": true,
+          "difference": -0.01,
+          "note": "勾稽不平：差额保留原值，不写入任何分区"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R18",
+      "expected_basis": "14 类费用分区金额之和与金额合计差 +0.02 元，违反医保办发〔2021〕34 号 §1 勾稽关系，应拒并进异常清单，不得归平",
+      "is_negative": true,
+      "expected_verdict": "reject"
+    },
+    {
+      "case_id": "G-069",
+      "input": {
+        "headers": [
+          "康复理疗费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1029",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R19",
+          "col_ref": "C8",
+          "glossary_version": 3,
+          "note": "应判不出：合并表头 + 单位后缀"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R19",
+      "expected_basis": "原始列名「康复理疗费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "is_negative": true,
+      "expected_verdict": "undecidable"
+    },
+    {
+      "case_id": "G-070",
+      "input": {
+        "headers": [
+          "重症监护费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1030",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R20",
+          "col_ref": "C9",
+          "glossary_version": 3,
+          "note": "应判不出：合并表头 + 单位后缀"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R20",
+      "expected_basis": "原始列名「重症监护费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "is_negative": true,
+      "expected_verdict": "undecidable"
+    },
+    {
+      "case_id": "G-071",
+      "input": {
+        "headers": [
+          "犇犇费用(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1031",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R21",
+          "col_ref": "C10",
+          "glossary_version": 3,
+          "note": "应判不出：含生僻字 + 单位后缀"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R21",
+      "expected_basis": "原始列名「犇犇费用(元)」（含生僻字）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "is_negative": true,
+      "expected_verdict": "undecidable"
+    },
+    {
+      "case_id": "G-072",
+      "input": {
+        "headers": [
+          "血液透析费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1032",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R22",
+          "col_ref": "C3",
+          "glossary_version": 3,
+          "note": "应判不出：合并表头 + 单位后缀"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R22",
+      "expected_basis": "原始列名「血液透析费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "is_negative": true,
+      "expected_verdict": "undecidable"
+    },
+    {
+      "case_id": "G-073",
+      "input": {
+        "headers": [
+          "基因检测费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1033",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R23",
+          "col_ref": "C4",
+          "glossary_version": 3,
+          "note": "应判不出：合并表头 + 单位后缀"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R23",
+      "expected_basis": "原始列名「基因检测费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "is_negative": true,
+      "expected_verdict": "undecidable"
+    },
+    {
+      "case_id": "G-074",
+      "input": {
+        "headers": [
+          "急诊留观费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1034",
+          "unit": "元",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R24",
+          "col_ref": "C5",
+          "glossary_version": 3,
+          "note": "应判不出：合并表头 + 单位后缀"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R24",
+      "expected_basis": "原始列名「急诊留观费(元)」（合并表头）归一后未命中任何口径基线，字面差异大且无规则依据，标不可判定，待人工确认",
+      "is_negative": true,
+      "expected_verdict": "undecidable"
+    },
+    {
+      "case_id": "G-075",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "dept_code": "DEPT-1035",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R25",
+          "col_ref": "C6",
+          "glossary_version": 3,
+          "missing": [
+            "period"
+          ],
+          "note": "字段缺失：缺期间"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R25",
+      "expected_basis": "关键字段「期间」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "is_negative": true,
+      "expected_verdict": "undecidable"
+    },
+    {
+      "case_id": "G-076",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R26",
+          "col_ref": "C7",
+          "glossary_version": 3,
+          "missing": [
+            "dept_code"
+          ],
+          "note": "字段缺失：缺科室编码"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R26",
+      "expected_basis": "关键字段「科室编码」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "is_negative": true,
+      "expected_verdict": "undecidable"
+    },
+    {
+      "case_id": "G-077",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1037",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R27",
+          "col_ref": "C8",
+          "glossary_version": 3,
+          "missing": [
+            "unit"
+          ],
+          "note": "字段缺失：缺单位"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R27",
+      "expected_basis": "关键字段「单位」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "is_negative": true,
+      "expected_verdict": "undecidable"
+    },
+    {
+      "case_id": "G-078",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "dept_code": "DEPT-1038",
+          "unit": "元",
+          "source_system": "HIS 运营模块",
+          "report": "科室收入表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R28",
+          "col_ref": "C9",
+          "glossary_version": 3,
+          "missing": [
+            "period"
+          ],
+          "note": "字段缺失：缺期间"
+        }
+      },
+      "expected_source_system": "HIS 运营模块",
+      "expected_report": "科室收入表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R28",
+      "expected_basis": "关键字段「期间」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "is_negative": true,
+      "expected_verdict": "undecidable"
+    },
+    {
+      "case_id": "G-079",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "unit": "元",
+          "source_system": "财务科成本核算系统",
+          "report": "费用分区明细表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R29",
+          "col_ref": "C10",
+          "glossary_version": 3,
+          "missing": [
+            "dept_code"
+          ],
+          "note": "字段缺失：缺科室编码"
+        }
+      },
+      "expected_source_system": "财务科成本核算系统",
+      "expected_report": "费用分区明细表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R29",
+      "expected_basis": "关键字段「科室编码」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "is_negative": true,
+      "expected_verdict": "undecidable"
+    },
+    {
+      "case_id": "G-080",
+      "input": {
+        "headers": [
+          "床位费(元)"
+        ],
+        "values": [
+          "1,234.56",
+          "980.00",
+          "1,102.30"
+        ],
+        "context": {
+          "period": "2026-10",
+          "dept_code": "DEPT-1000",
+          "source_system": "医保结算系统",
+          "report": "科室成本表",
+          "filter": {
+            "period": "2026-10",
+            "dept_level": "全部科室"
+          },
+          "row_ref": "R30",
+          "col_ref": "C3",
+          "glossary_version": 3,
+          "missing": [
+            "unit"
+          ],
+          "note": "字段缺失：缺单位"
+        }
+      },
+      "expected_source_system": "医保结算系统",
+      "expected_report": "科室成本表",
+      "expected_filter": "期间=2026-10；科室级别=全部科室",
+      "expected_row_ref": "R30",
+      "expected_basis": "关键字段「单位」缺失，无法定位到来源行列与口径单位，标不可判定，不进底表合计",
+      "is_negative": true,
+      "expected_verdict": "undecidable"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "batch": "2026-11",
+  "period": "2026-11",
+  "note": "骨架夹具：第 2 项缺 report_name 字段 —— 用来演示错态回显（稳定错误码 + 定位点），不接任何取数。",
+  "systems": [
+    {
+      "system_id": "his-ops",
+      "report_name": "科室收入表"
+    }
+  ],
+  "items": [
+    {
+      "system_id": "his-ops",
+      "report_id": "dept-income",
+      "report_name": "科室收入表",
+      "source_system": "HIS 运营模块",
+      "adapter": "xlsx-drop",
+      "script_id": "his-ops.dept-income",
+      "script_version": 1,
+      "file": "tests/samples/2026-10-dept-income.xlsx",
+      "filter": {
+        "period": "2026-11"
+      },
+      "filter_desc": "期间=2026-11"
+    },
+    {
+      "system_id": "his-cost",
+      "report_id": "dept-cost",
+      "source_system": "HIS 成本模块",
+      "adapter": "xlsx-drop",
+      "script_id": "his-cost.dept-cost",
+      "script_version": 1,
+      "file": "tests/samples/2026-10-dept-income.xlsx",
+      "filter": {
+        "period": "2026-11"
+      },
+      "filter_desc": "期间=2026-11"
+    }
+  ]
+}

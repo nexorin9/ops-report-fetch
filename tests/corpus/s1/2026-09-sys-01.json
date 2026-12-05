@@ -1,0 +1,108 @@
+{
+  "report_id": "dept-income",
+  "system_id": "sys-01",
+  "system_name": "HIS 运营模块",
+  "period": "2026-09",
+  "page": 1,
+  "total": 15,
+  "returned": 12,
+  "period_style": "compact",
+  "rows": [
+    {
+      "period": "202609",
+      "dept_code": "D0001",
+      "dept_name": "心血管内科",
+      "metric": "bed_fee",
+      "value": "676,584.21",
+      "unit": "CNY"
+    },
+    {
+      "period": "2026-09",
+      "deptCode": "D0001",
+      "deptName": "心血管内科",
+      "metric": "exam_fee",
+      "amountValue": "68,709.60",
+      "unit": "CNY"
+    },
+    {
+      "period": "202609",
+      "dept_code": "D0001",
+      "dept_name": "心血管内科",
+      "metric": "check_fee",
+      "value": "888,095.00",
+      "unit": "CNY"
+    },
+    {
+      "period": "2026-09",
+      "deptCode": "D0001",
+      "deptName": "心血管内科",
+      "metric": "lab_fee",
+      "amountValue": "485,329.94",
+      "unit": "CNY"
+    },
+    {
+      "period": "202609",
+      "dept_code": "D0002",
+      "dept_name": "神经内科",
+      "metric": "bed_fee",
+      "value": "443,689.20",
+      "unit": "CNY"
+    },
+    {
+      "period": "2026-09",
+      "deptCode": "D0002",
+      "deptName": "神经内科",
+      "metric": "exam_fee",
+      "amountValue": "139,614.71",
+      "unit": "CNY"
+    },
+    {
+      "period": "202609",
+      "dept_code": "D0002",
+      "dept_name": "神经内科",
+      "metric": "check_fee",
+      "value": "748,572.85",
+      "unit": "CNY"
+    },
+    {
+      "period": "2026-09",
+      "deptCode": "D0002",
+      "deptName": "神经内科",
+      "metric": "lab_fee",
+      "amountValue": "858,097.75",
+      "unit": "CNY"
+    },
+    {
+      "period": "202609",
+      "dept_code": "D0003",
+      "dept_name": "肿瘤科",
+      "metric": "bed_fee",
+      "value": "774,335.01",
+      "unit": "CNY"
+    },
+    {
+      "period": "2026-09",
+      "deptCode": "D0003",
+      "deptName": "肿瘤科",
+      "metric": "exam_fee",
+      "amountValue": "335,440.42",
+      "unit": "CNY"
+    },
+    {
+      "period": "202609",
+      "dept_code": "D0003",
+      "dept_name": "肿瘤科",
+      "metric": "check_fee",
+      "value": "551,548.28",
+      "unit": "CNY"
+    },
+    {
+      "period": "2026-09",
+      "deptCode": "D0003",
+      "deptName": "肿瘤科",
+      "metric": "lab_fee",
+      "amountValue": "79,449.27",
+      "unit": "CNY"
+    }
+  ]
+}

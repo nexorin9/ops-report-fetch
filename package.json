@@ -1,0 +1,30 @@
+{
+  "name": "ops-report-fetch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "科室经营分析取数系统 —— 把月度科室经营分析底表从跨系统手点手拼压成一条命令，每个金额格都带来源戳。",
+  "bin": {
+    "opsfetch": "src/cli/main.ts"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "opsfetch": "node src/cli/main.ts",
+    "skeleton": "node src/cli/skeleton.ts",
+    "make-sample": "node scripts/make-sample-xlsx.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "verify": "bash scripts/verify-all.sh"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "iconv-lite": "^0.7.3",
+    "typescript": "^5.9.2"
+  }
+}

@@ -1,0 +1,135 @@
+/*
+ * 科室经营分析取数系统 · 设计令牌（CSS 镜像）
+ *
+ * 真源是同目录的 tokens.json（程序读它）；本文件是同名同值的 CSS 镜像，
+ * 两者的一致性由 tests/tokens.test.ts 的同步用例守住。
+ *
+ * 配色按 uis/UI_BASELINE.md §4：医院浅底 + 一个机构识别主色（深青）+ 语义四色。
+ * 语义色只表示状态，不得挪作装饰；含义同时由文字承载，不靠颜色单独表意。
+ * 字号一律 rem，间距按 8px 主栅格（4px 基数）。
+ */
+
+:root {
+  /* === 主色（机构识别色，深青） === */
+  --color-primary: #0D6E6E;
+  --color-primary-strong: #0A5454;
+  --color-primary-soft: #E4F1F0;
+  --color-on-primary: #FFFFFF;
+
+  /* === 中性层 === */
+  --color-surface: #FFFFFF;
+  --color-background: #F7F8F8;
+  --color-foreground: #1A1F24;
+  --color-muted: #EFF2F3;
+  --color-muted-foreground: #5B6670;
+  --color-border: #E3E7EA;
+  --color-placeholder: #98A2AC;
+
+  /* === 语义四色（状态专用） === */
+  --color-success: #067647;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B54708;
+  --color-on-warning: #FFFFFF;
+  --color-danger: #B42318;
+  --color-on-danger: #FFFFFF;
+  --color-info: #175CD3;
+  --color-on-info: #FFFFFF;
+
+  /* === 焦点环 === */
+  --color-ring: #0D6E6E;
+
+  /* === 字体（中文系统栈，不联网加载） === */
+  --font-family-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC",
+    "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-family-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* === 字号阶梯（rem，基准 14） === */
+  --font-size-2xs: 0.6875rem; /* 11px 辅助标记、单位 */
+  --font-size-xs: 0.75rem;    /* 12px 表头、标签 */
+  --font-size-sm: 0.8125rem;  /* 13px 表格正文 */
+  --font-size-base: 0.875rem; /* 14px 正文、表单、按钮 */
+  --font-size-lg: 1rem;       /* 16px 区块标题 */
+  --font-size-xl: 1.25rem;    /* 20px 小节标题 */
+  --font-size-2xl: 1.625rem;  /* 26px 页面主标题 */
+  --font-size-3xl: 2rem;      /* 32px 概览数字 */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-table: 1.35;
+  --line-height-figure: 1.1;
+
+  /* === 间距（4px 基数，8px 主格） === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* === 圆角与阴影（三级） === */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.10);
+  --shadow-popover: 0 8px 24px rgba(16, 24, 40, 0.12);
+  --shadow-modal: 0 16px 48px rgba(16, 24, 40, 0.18);
+
+  /* === 动效四档 === */
+  --motion-dur-1: 120ms;
+  --motion-dur-2: 180ms;
+  --motion-dur-3: 240ms;
+  --motion-dur-4: 320ms;
+  --motion-ease-enter: cubic-bezier(.2,.8,.2,1);
+  --motion-ease-exit: cubic-bezier(.4,0,1,1);
+  --motion-ease-move: ease-in-out;
+
+  /* === 导出包（xlsx）专用令牌 ===
+     字号与行高保持无单位数值：ExcelJS 的 font.size / row.height 取数字，
+     写成 11px 会被当成字符串。 */
+  --export-number-format-amount: #,##0.00;
+  --export-font-name: "Microsoft YaHei";
+  --export-font-size-header: 11;
+  --export-font-size-body: 10;
+  --export-row-height-header: 24;
+  --export-row-height-body: 18;
+  --export-layout-freeze-header: true;
+  --export-layout-auto-filter: true;
+  --export-layout-zebra: true;
+}
+
+/*
+ * 焦点态：每个可交互元素都必须有可见焦点环，禁止 outline:none 了事。
+ */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/*
+ * 数字列：金额与计数一律等宽对齐，否则一眼就是随手写的表。
+ */
+.ops-table__amount {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/*
+ * 降级：动效降到 0，只保留透明度变化。
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-dur-1: 0ms;
+    --motion-dur-2: 0ms;
+    --motion-dur-3: 0ms;
+    --motion-dur-4: 0ms;
+  }
+}
